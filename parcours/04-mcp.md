@@ -36,7 +36,7 @@ Un serveur MCP tourne avec vos accès et peut envoyer des données à un service
 
 ## Étape suivante
 
-Le standard est documenté sur [modelcontextprotocol.io](https://modelcontextprotocol.io), et l'intégration côté Claude Code sur la doc officielle : [code.claude.com/docs/en/mcp](https://code.claude.com/docs/en/mcp). Pour choisir un premier serveur, avec sa commande d'installation exacte, voir [mcp.md](../mcp.md) (Context7 est le plus utile pour débuter).
+Le standard est documenté sur [modelcontextprotocol.io](https://modelcontextprotocol.io), et l'intégration côté Claude Code sur la doc officielle : [code.claude.com/docs](https://code.claude.com/docs/en/overview).
 
 Vous savez connecter des outils. Voyons comment déléguer un travail entier à un assistant spécialisé.
 

@@ -19,8 +19,6 @@ Ce dépôt est vivant. Voici ce qui est livré, ce qui vient ensuite, et ce qu'o
 - [x] **« Quelle brique pour quel besoin ? »** (`choisir-skill-subagent-mcp-plugin.md`), l'arbre de décision.
 - [x] **Sécurité et permissions** (`securite-et-permissions.md`).
 - [x] **Les pièges du débutant** (`pieges-du-debutant.md`).
-- [x] **La boîte à outils** : `skills.md` refondu, `mcp.md` et `cli.md`, au même format (rôle, quand, installation, appel, piège, licence, source), vérifiés le 2026-12-19.
-- [x] **Un point d'entrée pour agent** (`AGENTS.md`, importé par `CLAUDE.md`).
 
 ## En cours et à venir
 
@@ -39,7 +37,7 @@ La fraîcheur est l'argument de ce dépôt (vérifié en direct, zéro chiffre i
 
 Le mécanisme reste simple et local :
 
-1. Un petit script local lit les couples `owner/name` cités dans `ressources.md`, `skills.md`, `mcp.md`, `cli.md` et l'annuaire, interroge l'API GitHub publique (sans token) pour chacun, et produit un rapport : étoiles, statut archivé, date du dernier push.
+1. Un petit script local lit les couples `owner/name` cités dans `ressources.md`, `skills.md` et l'annuaire, interroge l'API GitHub publique (sans token) pour chacun, et produit un rapport : étoiles, statut archivé, date du dernier push.
 2. Le script signale trois alertes : dépôt introuvable (lien mort), dépôt archivé (abandonné), dernier push de plus de six mois (à requalifier à la main).
 3. Vérification des liens hors GitHub par un simple appel HTTP.
 4. Mise à jour éditoriale à la main : requalifier les statuts, ajuster les ordres de grandeur, et changer la date du badge, puis committer.

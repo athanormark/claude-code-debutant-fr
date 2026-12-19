@@ -2,7 +2,7 @@
 
 # Annuaire par domaine
 
-Les ressources publiques de l'écosystème Claude Code, classées par usage, avec pour chacune le moment où elle sert et le piège à connaître. C'est la vue complète de [ressources.md](ressources.md), réorganisée par domaine pour choisir en fonction de votre besoin. Pour installer et utiliser un outil précis, avec sa commande exacte, voir [skills.md](skills.md), [mcp.md](mcp.md) et [cli.md](cli.md).
+Les ressources publiques de l'écosystème Claude Code, classées par usage, avec pour chacune le moment où elle sert et le piège à connaître. C'est la vue complète de [ressources.md](ressources.md), réorganisée par domaine pour choisir en fonction de votre besoin.
 
 > **Méthode et fraîcheur.** Chaque dépôt a été vérifié le **2026-06-22**. Les nombres d'étoiles sont des ordres de grandeur à cette date : ils évoluent vite, ne les prenez pas au mot. Tout ce qui n'a pas pu être confirmé est écarté plutôt que cité au hasard. Un lien mort ou un dépôt abandonné ? Signalez-le (voir [CONTRIBUTING.md](CONTRIBUTING.md)).
 
@@ -57,9 +57,16 @@ De grandes collections de subagents prêts à l'emploi. On clone ou on installe,
 
 ## MCP servers (connexions à des outils externes)
 
-Le protocole MCP branche Claude Code sur des outils externes (docs, GitHub, bases de données). Voir l'étape [04. MCP](parcours/04-mcp.md) pour le principe.
+Le protocole MCP branche Claude Code sur des outils externes (docs, GitHub, bases de données). Voir aussi l'étape [04. MCP](parcours/04-mcp.md).
 
-Les serveurs MCP ont leur page dédiée, avec commande d'installation, piège et licence de chacun : **[mcp.md](mcp.md)** (Context7, Sequential Thinking, Repomix, GitHub, Playwright, Chrome DevTools, Exa, data.gouv.fr, droit français, Search Console, Supabase, n8n, Cloudflare, 21st, connecteurs claude.ai). Le catalogue de référence reste [modelcontextprotocol/servers](https://github.com/modelcontextprotocol/servers).
+| Dépôt | Quand l'utiliser | Repère |
+|---|---|---|
+| [upstash/context7](https://github.com/upstash/context7) | Récupérer la doc à jour d'une librairie pour éviter les API hallucinées. Le MCP le plus utile pour débuter | ~58 000 étoiles, MIT |
+| [github/github-mcp-server](https://github.com/github/github-mcp-server) | Gérer dépôts, issues et PR depuis Claude Code | ~30 900 étoiles, MIT |
+| [modelcontextprotocol/servers](https://github.com/modelcontextprotocol/servers) | Le catalogue de référence des serveurs MCP (filesystem, fetch, git) | ~87 000 étoiles |
+| [yamadashy/repomix](https://github.com/yamadashy/repomix) | Compresser un dépôt entier en un fichier pour l'analyser. Scan de secrets intégré | ~26 000 étoiles, MIT |
+
+> Note débutant : `github-mcp-server` demande un token GitHub. Créez un token dédié au minimum de droits, ne collez jamais un token à portée large.
 
 ## Cloud, automatisation et IA
 
@@ -67,9 +74,11 @@ Plutôt intermédiaire, à regarder une fois à l'aise avec le CLI en local.
 
 | Dépôt | Quand l'utiliser | Repère |
 |---|---|---|
+| [czlonkowski/n8n-mcp](https://github.com/czlonkowski/n8n-mcp) | Construire et valider des workflows n8n depuis Claude Code | ~22 000 étoiles, MIT |
+| [czlonkowski/n8n-skills](https://github.com/czlonkowski/n8n-skills) | Les skills expertes pour écrire des workflows n8n (en duo avec le MCP) | ~5 500 étoiles, MIT |
 | [huggingface/skills](https://github.com/huggingface/skills) | Datasets, entraînement, LoRA, Spaces. Seulement si vous faites du ML | ~10 700 étoiles, Apache-2.0 |
 
-> Pour n8n (MCP et skills) et Cloudflare (MCP et skills), les commandes d'installation et les pièges sont dans [mcp.md](mcp.md) et [skills.md](skills.md).
+> Note débutant : le MCP n8n de `czlonkowski` est le plus utilisé, ne pas le confondre avec un module officiel n8n. Il demande une instance n8n et des identifiants : testez sur un projet jetable. Un MCP Cloudflare officiel existe aussi (`cloudflare/mcp-server-cloudflare`), niveau avancé ; son repère n'a pas pu être reconfirmé cette fois, vérifiez-le sur le dépôt avant de vous y fier.
 
 ## Documents et productivité
 
