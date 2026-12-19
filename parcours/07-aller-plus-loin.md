@@ -8,7 +8,7 @@ Maintenant que les briques sont claires, savoir où trouver le meilleur de la co
 
 ## En clair
 
-Ce parcours vous a donné les fondations. Pour la profondeur et le volume, ce sont les grands catalogues qui prennent le relais. En voici une sélection resserrée, vérifiée. La liste complète et datée est dans [`ressources.md`](../ressources.md).
+Ce parcours vous a donné les fondations. Pour la profondeur et le volume, ce sont les grands catalogues qui prennent le relais. En voici une sélection resserrée, vérifiée. La liste complète et datée est dans [`ressources.md`](../ressources.md), et l'outillage de l'auteur, prêt à installer, dans [`skills.md`](../skills.md), [`mcp.md`](../mcp.md) et [`cli.md`](../cli.md).
 
 ## Les incontournables
 
