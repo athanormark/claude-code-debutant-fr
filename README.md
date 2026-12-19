@@ -48,9 +48,17 @@ Le dossier [`exemple-starter/`](exemple-starter/) contient une configuration `.c
 
 Le dossier [`agents/`](agents/) propose des subagents prêts à l'emploi : relecteur de code, explorateur, rédacteur de tests, débogueur, documentaliste, refactoreur. Copiez ceux qui vous servent dans votre `.claude/agents/` et adaptez-les. Mode d'emploi dans [agents/README.md](agents/README.md).
 
-### Les meilleures skills
+### La boîte à outils : skills, MCP, CLI
 
-[`skills.md`](skills.md) présente une sélection de sources de skills publiques qui valent le détour, avec leur dépôt source vérifié, pour ne pas tout réinventer.
+L'outillage réellement utilisé par l'auteur, vérifié le 2026-12-19, en trois pages au même format (rôle, quand, installation, appel, piège, licence, source) :
+
+- [`skills.md`](skills.md) : les sources de skills (méthode, sécurité, interface, écriture, plateformes, marketing), avec la commande d'installation exacte de chacune.
+- [`mcp.md`](mcp.md) : les serveurs MCP (doc à jour, navigateur, recherche web, données publiques françaises, Supabase, n8n, Cloudflare, connecteurs claude.ai).
+- [`cli.md`](cli.md) : les outils en ligne de commande (git, gh, Node.js, uv, markitdown, repomix, codex, déploiement).
+
+### Lisible par une IA
+
+[`AGENTS.md`](AGENTS.md) explique à un agent de code (Claude Code ou un autre) comment se servir de ce dépôt : où trouver quoi, comment proposer une installation, quelles règles respecter. Ouvrez Claude Code dans ce dossier et demandez-lui, par exemple, « quel MCP me conseilles-tu pour avoir la doc à jour de mes bibliothèques, et installe-le avec moi ».
 
 ### Les bonnes pratiques
 
@@ -79,7 +87,7 @@ Pour choisir en fonction de votre besoin, [`annuaire-par-domaine.md`](annuaire-p
 
 ### Feuille de route
 
-Le détail de ce qui est livré, ce qui vient ensuite et ce qu'on refuse volontairement de faire est dans [ROADMAP.md](ROADMAP.md). Depuis la version 1 (parcours complet), le dépôt s'est enrichi de l'annuaire par domaine, du glossaire et de la FAQ des erreurs. Viennent ensuite l'aide-mémoire, l'arbre de décision des briques, la sécurité et les pièges du débutant.
+Le détail de ce qui est livré, ce qui vient ensuite et ce qu'on refuse volontairement de faire est dans [ROADMAP.md](ROADMAP.md). Depuis la version 1 (parcours complet), le dépôt s'est enrichi de l'annuaire par domaine, du glossaire et de la FAQ des erreurs. Puis l'aide-mémoire, l'arbre de décision des briques, la sécurité, les pièges du débutant, et en décembre 2026 la boîte à outils (skills, MCP, CLI) avec son mode d'emploi pour agent.
 
 ---
 
@@ -95,6 +103,7 @@ Le détail de ce qui est livré, ce qui vient ensuite et ce qu'on refuse volonta
 
 - Un parcours de huit fichiers, de `parcours/00-installation.md` à `parcours/07-aller-plus-loin.md`.
 - Six subagents prêts à l'emploi dans `agents/`.
+- Trois pages d'outillage vérifiées (`skills.md`, `mcp.md`, `cli.md`) et un point d'entrée pour agent (`AGENTS.md`, importé par `CLAUDE.md`).
 - Un starter `.claude/` minimal dans `exemple-starter/`.
 - Des références transverses : glossaire, FAQ des erreurs, aide-mémoire, arbre de décision, page sécurité et permissions, pièges du débutant, annuaire par domaine.
 
