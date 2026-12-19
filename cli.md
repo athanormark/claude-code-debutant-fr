@@ -55,7 +55,7 @@ Rôle, Quand, Installation, Appel, Piège, Licence, Source.
 - **Installation** : [nodejs.org](https://nodejs.org/) (version LTS)
 - **Appel** : `node --version`, `npx <outil>` ; Claude lance `npm install`, `npm run build`, `npm test`.
 - **Piège** : `npx paquet@latest` exécute la dernière version publiée, sans relecture. Pour un usage durable, épinglez une version connue.
-- **Licence** : MIT.
+- **Licence** : Node.js : MIT ; npm et npx : Artistic-2.0.
 - **Source** : [nodejs.org](https://nodejs.org/)
 
 ### Python, pip et uv (en usage)
@@ -94,7 +94,7 @@ Rôle, Quand, Installation, Appel, Piège, Licence, Source.
 - **Quand** : installer une skill qui n'est pas publiée en plugin. Voir [skills.md](skills.md).
 - **Installation** : rien à installer, il passe par `npx`.
 - **Appel** : `npx skills find <mot-clé>`, `npx skills add <owner>/<repo> --skill <nom>`, `npx skills check`, `npx skills update`
-- **Piège** : `add` sans `--skill` installe toute la collection. Commencez par `--list`.
+- **Piège** : `add` sans option ouvre une sélection interactive ; `--all` installe toute la collection. Commencez par `--list` pour voir, puis `--skill <nom>` pour n'en prendre qu'une.
 - **Licence** : MIT.
 - **Source** : [github.com/vercel-labs/skills](https://github.com/vercel-labs/skills), classement sur [skills.sh](https://skills.sh/)
 
@@ -124,8 +124,8 @@ Rôle, Quand, Installation, Appel, Piège, Licence, Source.
 - **Rôle** : déployer un site ou une application web sur Vercel depuis le terminal, avec un lien de prévisualisation par déploiement.
 - **Quand** : mettre en ligne un projet front (Next.js, Vite, site statique).
 - **Installation** : `npm i -g vercel@latest` (Node.js 22 ou plus), puis `vercel login`
-- **Appel** : `vercel` (prévisualisation), `vercel --prod` (production).
-- **Piège** : `--prod` publie pour de vrai. Gardez une confirmation sur cette commande.
+- **Appel** : `vercel` (prévisualisation en général), `vercel --prod` (production).
+- **Piège** : selon le projet, le premier déploiement peut aller directement en production, même sans `--prod`. Gardez une confirmation sur toute commande de déploiement, et lisez la [doc de `vercel deploy`](https://vercel.com/docs/cli/deploy).
 - **Licence** : Apache-2.0.
 - **Source** : [github.com/vercel/vercel](https://github.com/vercel/vercel)
 
