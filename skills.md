@@ -2,7 +2,7 @@
 
 # Skills : la boîte à outils
 
-Une fois que vous savez créer une skill (étape [02. Commandes et skills](parcours/02-commandes-et-skills.md)), le réflexe utile est de ne pas tout réinventer. Cette page rassemble les sources de skills publiques **réellement installées et utilisées par l'auteur**, plus quelques sources pertinentes pour débuter. Ce n'est pas un catalogue exhaustif : pour le volume, voir la [liste des ressources](ressources.md).
+Une fois que vous savez créer une skill (étape [02. Commandes et skills](parcours/02-commandes-et-skills.md)), le réflexe utile est de ne pas tout réinventer. Cette page rassemble les sources de skills publiques **réellement installées et utilisées par l'auteur**, plus quelques sources pertinentes pour débuter. Ce n'est pas un catalogue exhaustif : pour le volume, voir les listes de l'[annuaire](ressources.md).
 
 > **Fraîcheur.** Dépôts, licences et commandes d'installation vérifiés le **2026-12-19** (métadonnées GitHub et README de chaque dépôt). Les commandes viennent du README amont ou de l'aide officielle, jamais de mémoire.
 >
@@ -145,9 +145,9 @@ Rôle, Quand, Installation, Appel, Piège, Licence, Source. Un champ manquant es
 ### microsoft/playwright-cli (en usage)
 - **Rôle** : piloter un navigateur depuis Claude Code (ouvrir une page, cliquer, remplir, capturer) et écrire des tests Playwright, via le CLI `playwright-cli` et sa skill.
 - **Quand** : vérifier qu'une page marche vraiment, reproduire un bug d'interface, écrire un test de bout en bout.
-- **Installation** : installez d'abord le CLI (voir [cli.md](cli.md#playwright-cli-en-usage)), puis la skill : `playwright-cli install --skills`
+- **Installation** : `npm install -g @playwright/cli@latest` puis `playwright-cli install --skills`
 - **Appel** : « ouvre la page et vérifie le formulaire », ou `/playwright-cli`.
-- **Piège** : la skill ne marche pas sans le CLI et ses navigateurs. Alternative sans CLI : le [MCP Playwright](mcp.md#playwright-en-usage).
+- **Piège** : les navigateurs se téléchargent à part (`playwright-cli install-browser`). Alternative sans CLI : le [MCP Playwright](mcp.md#playwright-en-usage).
 - **Licence** : Apache-2.0.
 - **Source** : [github.com/microsoft/playwright-cli](https://github.com/microsoft/playwright-cli)
 
@@ -214,7 +214,7 @@ Rôle, Quand, Installation, Appel, Piège, Licence, Source. Un champ manquant es
 ### coreyhaines31/marketingskills (en usage)
 - **Rôle** : une cinquantaine de skills marketing : textes de page (`copywriting`), prix (`pricing`), lancement (`launch`), idées de croissance, recherche client, e-mails de prospection.
 - **Quand** : rédiger une page de vente, fixer un prix, préparer un lancement.
-- **Installation** : `npx skills add coreyhaines31/marketingskills --skill copywriting pricing launch` (`--list` pour voir les autres), ou `/plugin marketplace add coreyhaines31/marketingskills` puis `/plugin install marketing-skills`
+- **Installation** : `npx skills add coreyhaines31/marketingskills --skill copywriting` (une à la fois, `--list` pour voir), ou `/plugin marketplace add coreyhaines31/marketingskills` puis `/plugin install marketing-skills`
 - **Appel** : « réécris le texte de cette page », `/pricing`, `/launch`.
 - **Piège** : écrites pour le marché américain du logiciel. Adaptez le ton et les obligations (RGPD, mentions légales) au contexte français.
 - **Licence** : MIT.
@@ -223,7 +223,7 @@ Rôle, Quand, Installation, Appel, Piège, Licence, Source. Un champ manquant es
 ### phuryn/pm-skills (en usage)
 - **Rôle** : skills de gestion de produit : Lean Canvas, taille de marché, segments, stratégie de mise sur le marché, hypothèses risquées, forces de Porter.
 - **Quand** : tester une idée de produit ou préparer une présentation d'opportunité.
-- **Installation** : `claude plugin marketplace add phuryn/pm-skills` puis `claude plugin install pm-product-strategy@pm-skills` (Lean Canvas) et `claude plugin install pm-market-research@pm-skills` (taille de marché)
+- **Installation** : `claude plugin marketplace add phuryn/pm-skills` puis par exemple `claude plugin install pm-product-strategy@pm-skills`
 - **Appel** : `/lean-canvas`, `/market-sizing`.
 - **Piège** : les chiffres de marché produits sont des estimations : sourcez-les avant de les présenter.
 - **Licence** : MIT.
@@ -247,14 +247,14 @@ Même format, en tableau, pour les sources plus spécialisées. Installation gé
 | Source | Rôle | Quand | Installation | Appel | Piège | Licence |
 |---|---|---|---|---|---|---|
 | [wshobson/agents](https://github.com/wshobson/agents) (en usage : `api-design-principles`) | Très grand marketplace d'agents, skills et commandes | Piocher une skill précise quand on sait ce qu'on cherche | `/plugin marketplace add wshobson/agents` puis `/plugin install <plugin>` | Selon le plugin | Multi-outils (Codex, Cursor) : vérifiez la compatibilité | MIT |
-| [pedronauck/skills](https://github.com/pedronauck/skills) | Sélection personnelle et resserrée | Découvrir des idées sans se noyer | `npx skills add pedronauck/skills` (sélection interactive ; `--list` pour voir d'abord) | Selon la skill | Petite audience : lisez chaque skill | MIT |
+| [pedronauck/skills](https://github.com/pedronauck/skills) | Sélection personnelle et resserrée | Découvrir des idées sans se noyer | `npx skills add pedronauck/skills --list` | Selon la skill | Petite audience : lisez chaque skill | MIT |
 | [alirezarezvani/claude-skills](https://github.com/alirezarezvani/claude-skills) (en usage : `a11y-audit`, `changelog-generator`, `agent-designer`) | Grande collection généraliste | Audit d'accessibilité, changelog, conception d'agents | `npx skills add alirezarezvani/claude-skills --skill a11y-audit` | `/a11y-audit` | Très volumineux : une skill à la fois | MIT |
 | [CloudAI-X/threejs-skills](https://github.com/CloudAI-X/threejs-skills) (en usage) | Référence Three.js (scène, matériaux, shaders) | Une scène 3D WebGL | `npx skills add CloudAI-X/threejs-skills` | Automatique sur du Three.js | Niveau avancé | MIT |
 | [greensock/gsap-skills](https://github.com/greensock/gsap-skills) (en usage) | Skills officielles GSAP (timelines, ScrollTrigger) | Quand le projet anime avec GSAP | `npx skills add greensock/gsap-skills` | Automatique sur du GSAP | Une seule bibliothèque d'animation par projet | MIT |
 | [google-labs-code/design.md](https://github.com/google-labs-code/design.md) (en usage) | Format `DESIGN.md` (jetons de design en YAML) et son contrôleur ; un format plus qu'une skill | Écrire la charte d'un projet lisible par l'IA | rien à installer : `npx @google/design.md lint DESIGN.md` | « écris le DESIGN.md puis lance le contrôle » | Épinglez la version du paquet pour des résultats stables | Apache-2.0 |
 | [VoltAgent/awesome-design-md](https://github.com/VoltAgent/awesome-design-md) (en usage) | Exemples de `DESIGN.md` de sites connus | Exemple de structure, jamais pour copier une marque | `git clone` du dépôt | Lecture | Ne reproduisez pas l'identité d'une marque | MIT |
 | [Dammyjay93/interface-design](https://github.com/Dammyjay93/interface-design) (en usage) | Design d'écrans applicatifs (tableaux de bord, réglages) | Interface d'outil, pas page marketing | `npx skills add Dammyjay93/interface-design` | « conçois cet écran » | Hors pages vitrines | MIT |
-| [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) | Base de styles, palettes et polices | Explorer des directions visuelles | `/plugin marketplace add nextlevelbuilder/ui-ux-pro-max-skill` puis `/plugin install ui-ux-pro-max@ui-ux-pro-max-skill` | Selon le plugin | Recoupe d'autres skills de design : n'en gardez qu'une | MIT |
+| [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) | Base de styles, palettes et polices | Explorer des directions visuelles | `/plugin marketplace add nextlevelbuilder/ui-ux-pro-max-skill` | Selon le plugin | Désactivé chez l'auteur (doublon) | MIT |
 | [evolsb/claude-legal-skill](https://github.com/evolsb/claude-legal-skill) (en usage) | Relecture de contrats (NDA, CGV SaaS), clauses défavorables | Préparer une négociation | `git clone https://github.com/evolsb/claude-legal-skill ~/.claude/skills/contract-review` | `/contract-review` | Droit américain par défaut ; ne remplace pas un juriste | MIT |
 | [LINCnil/Guide-RGPD-du-developpeur](https://github.com/LINCnil/Guide-RGPD-du-developpeur) (en usage, transformé en skill) | Le guide RGPD du développeur de la CNIL, en fiches | Toute décision sur des données personnelles | Pas de skill officielle : clonez le guide et créez une skill qui renvoie vers ses fiches (étape [02](parcours/02-commandes-et-skills.md)) | `/rgpd` (nom de votre skill) | Dernière mise à jour du guide : avril 2024 | GPL-3.0 (garder licence et attribution CNIL) |
 | [resend/react-email](https://github.com/resend/react-email) (en usage) | Gabarits d'e-mails en React | E-mails transactionnels | `npx skills add resend/react-email` | Automatique | Testez dans plusieurs clients de messagerie | MIT |

@@ -28,8 +28,8 @@ Chaque entrée de `skills.md`, `mcp.md` et `cli.md` suit le même format : **Rô
 
 1. Partez de son besoin, trouvez l'entrée dont le champ **Quand** correspond. S'il n'y en a pas, dites-le plutôt que d'inventer un outil.
 2. Lisez le champ **Piège** à la personne avant de proposer l'installation.
-3. Proposez la commande du champ **Installation** telle quelle, en remplaçant seulement les gabarits non secrets entre chevrons (`<votre-ref>`, `<chemin>`). Ne remplacez jamais un gabarit de secret (token, clé) par sa valeur : laissez la personne la placer dans une variable d'environnement ou passer par OAuth. Demandez son accord avant de lancer la commande : une installation modifie sa machine.
-4. Après l'installation, vérifiez : `<outil> --version` pour un CLI, `claude mcp list` ou `/mcp` pour un serveur MCP, `/plugin` pour un plugin, la liste des skills (`/skills`, ou le dossier `.claude/skills/`) pour une skill. N'invoquez pas une skill juste pour vérifier qu'elle est là : l'invocation lance son traitement.
+3. Proposez la commande du champ **Installation** telle quelle, en remplaçant seulement les gabarits entre chevrons (`<votre-ref>`, `<chemin>`). Demandez son accord avant de la lancer : une installation modifie sa machine.
+4. Après l'installation, vérifiez : `<outil> --version` pour un CLI, `claude mcp list` ou `/mcp` pour un serveur MCP, `/plugin` pour un plugin, `/<nom-de-la-skill>` pour une skill.
 5. Montrez ensuite le champ **Appel** : c'est la phrase ou la commande qui s'en sert.
 
 Les commandes ont été vérifiées à la date indiquée en tête de chaque page. Si une commande échoue, consultez le lien **Source** (le README amont fait foi) avant de chercher un contournement, et signalez l'écart (voir `CONTRIBUTING.md`).

@@ -6,7 +6,7 @@ Un serveur MCP branche Claude Code sur un outil ou une donnée externe (doc à j
 
 > **Fraîcheur.** Dépôts, licences et commandes vérifiés le **2026-12-19**, sur le README de chaque serveur et l'aide de `claude mcp add --help`.
 >
-> **Sécurité.** Un serveur MCP tourne avec vos accès et peut envoyer des données à un tiers. Avant d'en brancher un : d'où vient-il, à quoi accède-t-il, que fait-il de ce que vous lui envoyez ? Commencez en lecture seule quand le serveur le permet. Ne collez jamais une clé ou un jeton dans la conversation. Préférez l'authentification OAuth du serveur (`/mcp`) ; sinon, gardez la valeur dans une variable d'environnement de votre système et faites-y référence (`$MA_VARIABLE` dans la commande, `${MA_VARIABLE}` dans un `.mcp.json`). Une valeur tapée en clair reste dans l'historique du terminal et, avec `--scope project`, peut finir dans un fichier versionné.
+> **Sécurité.** Un serveur MCP tourne avec vos accès et peut envoyer des données à un tiers. Avant d'en brancher un : d'où vient-il, à quoi accède-t-il, que fait-il de ce que vous lui envoyez ? Commencez en lecture seule quand le serveur le permet. Ne collez jamais une clé ou un jeton dans la conversation : passez-les par `-e` ou `--header` dans la commande, ou mieux par l'authentification OAuth du serveur.
 >
 > **Légende.** « En usage » : branché et utilisé par l'auteur à la date de vérification.
 
@@ -16,7 +16,7 @@ Un serveur MCP branche Claude Code sur un outil ou une donnée externe (doc à j
 |---|---|
 | Ajouter un serveur distant (HTTP) | `claude mcp add --transport http <nom> <url>` |
 | Ajouter un serveur local (stdio) | `claude mcp add <nom> -- <commande pour le lancer>` |
-| Passer une variable d'environnement | `claude mcp add <nom> -e NOM_VARIABLE=$NOM_VARIABLE -- <commande>` (valeur lue dans votre environnement, pas tapée en clair) |
+| Passer une variable d'environnement | `claude mcp add <nom> -e CLE=valeur -- <commande>` |
 | Choisir la portée | `--scope local` (défaut : vous, ce projet), `--scope user` (vous, tous vos projets), `--scope project` (fichier `.mcp.json` partagé avec l'équipe) |
 | Voir l'état des serveurs | `claude mcp list`, ou `/mcp` dans une session (c'est aussi là qu'on s'authentifie) |
 | Retirer un serveur | `claude mcp remove <nom>` |
@@ -63,9 +63,9 @@ Rôle, Quand, Installation, Appel, Piège, Licence, Source.
 ### GitHub
 - **Rôle** : gérer dépôts, issues, pull requests et actions depuis Claude Code.
 - **Quand** : quand vous travaillez beaucoup avec GitHub et voulez plus que ce que fait déjà le CLI `gh`.
-- **Installation** : `/plugin install github@claude-plugins-official`, ou en local avec Docker : `claude mcp add github -e GITHUB_PERSONAL_ACCESS_TOKEN=$GITHUB_PAT -- docker run -i --rm -e GITHUB_PERSONAL_ACCESS_TOKEN ghcr.io/github/github-mcp-server` (le token est lu dans la variable `GITHUB_PAT` de votre environnement)
+- **Installation** : `/plugin install github@claude-plugins-official`, ou en local avec Docker : `claude mcp add github -e GITHUB_PERSONAL_ACCESS_TOKEN=<votre-token> -- docker run -i --rm -e GITHUB_PERSONAL_ACCESS_TOKEN ghcr.io/github/github-mcp-server`
 - **Appel** : « liste les issues ouvertes de ce dépôt », « ouvre une PR avec ces changements ».
-- **Piège** : demande un token GitHub. Créez un token dédié, aux droits minimaux, limité aux dépôts utiles, et commencez en mode lecture seule (option `--read-only`, voir la section dédiée du README). L'auteur s'en passe et utilise le [CLI `gh`](cli.md#gh-github-cli-en-usage), qui suffit pour débuter.
+- **Piège** : demande un token GitHub. Créez un token dédié, aux droits minimaux, limité aux dépôts utiles. L'auteur s'en passe et utilise le [CLI `gh`](cli.md#gh-github-cli-en-usage), qui suffit pour débuter.
 - **Licence** : MIT.
 - **Source** : [github.com/github/github-mcp-server](https://github.com/github/github-mcp-server)
 
@@ -141,7 +141,7 @@ Rôle, Quand, Installation, Appel, Piège, Licence, Source.
 ### n8n (en usage)
 - **Rôle** : construire, valider et exécuter des workflows n8n depuis Claude Code. Deux voies : le serveur MCP intégré à n8n (celui de votre instance), ou le serveur communautaire `n8n-mcp` (doc des nœuds, validation, modèles).
 - **Quand** : vous automatisez avec n8n.
-- **Installation** : serveur intégré : `claude mcp add --transport http n8n-mcp https://<votre-domaine-n8n>/mcp-server/http` puis `/mcp` pour vous authentifier (OAuth) ; activation du serveur et variante par jeton dans la [doc n8n](https://docs.n8n.io/advanced-ai/accessing-n8n-mcp-server/) ; serveur communautaire, documentation des nœuds seule : `claude mcp add n8n-docs -e MCP_MODE=stdio -e LOG_LEVEL=error -e DISABLE_CONSOLE_OUTPUT=true -- npx n8n-mcp` (gestion des workflows : ajouter `N8N_API_URL` et `N8N_API_KEY`, voir son guide Claude Code)
+- **Installation** : serveur intégré : `claude mcp add --transport http n8n-mcp https://<votre-domaine-n8n>/mcp-server/http` (activation et jeton dans votre instance, voir la [doc n8n](https://docs.n8n.io/advanced-ai/accessing-n8n-mcp-server/)) ; serveur communautaire, documentation des nœuds seule : `claude mcp add n8n-docs -e MCP_MODE=stdio -e LOG_LEVEL=error -e DISABLE_CONSOLE_OUTPUT=true -- npx n8n-mcp` (gestion des workflows : ajouter `N8N_API_URL` et `N8N_API_KEY`, voir son guide Claude Code)
 - **Appel** : « crée un workflow qui… puis valide-le ».
 - **Piège** : les deux serveurs portent souvent le même nom `n8n-mcp` dans les exemples, mais ce sont deux projets distincts. Testez sur une instance de test, pas sur vos workflows de production.
 - **Licence** : MIT (serveur communautaire) ; serveur intégré : licence de n8n.
@@ -166,7 +166,7 @@ Rôle, Quand, Installation, Appel, Piège, Licence, Source.
 - **Source** : [github.com/21st-dev/magic-mcp](https://github.com/21st-dev/magic-mcp), [21st.dev/mcp](https://21st.dev/mcp)
 
 ### Connecteurs claude.ai (en usage)
-- **Rôle** : des serveurs MCP hébergés, ajoutés une fois à votre compte Claude et disponibles dans Claude Code : messagerie, agenda, stockage de fichiers, tableurs, transcription de réunions, paiement, hébergement.
+- **Rôle** : des serveurs MCP hébergés, ajoutés une fois à votre compte Claude et disponibles dans Claude Code : messagerie, agenda, stockage de fichiers, tableurs, transcription de réunions, paiement, hébergement. L'auteur utilise notamment Gmail, Google Agenda, Google Drive, Google Sheets, Exa, Supabase, Netlify, Cloudflare et Stripe par cette voie.
 - **Quand** : brancher un service grand public sans rien installer, avec une connexion OAuth.
 - **Installation** : dans claude.ai, Réglages puis Connecteurs ; ou depuis le terminal : `claude mcp add --web <nom> <url-du-serveur>` (compte payant)
 - **Appel** : « résume mes e-mails non lus de ce matin », « ajoute un rendez-vous jeudi à 10 h ».
