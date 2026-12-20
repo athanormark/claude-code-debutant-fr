@@ -26,6 +26,7 @@ Un guide en français pour débuter avec Claude Code : un parcours en sept étap
 
 Chaque entrée de `skills.md`, `mcp.md` et `cli.md` suit le même format : **Rôle, Quand, Installation, Appel, Piège, Licence, Source**. Pour aider la personne :
 
+0. Ce dépôt est un guide : n'installez rien dans son dossier. Avant toute installation, demandez dans quel projet installer et avec quelle portée (ce projet seulement, ou tous les projets de la personne).
 1. Partez de son besoin, trouvez l'entrée dont le champ **Quand** correspond. S'il n'y en a pas, dites-le plutôt que d'inventer un outil.
 2. Lisez le champ **Piège** à la personne avant de proposer l'installation.
 3. Proposez la commande du champ **Installation** telle quelle, en remplaçant seulement les gabarits non secrets entre chevrons (`<votre-ref>`, `<chemin>`). Ne remplacez jamais un gabarit de secret (token, clé) par sa valeur : laissez la personne la placer dans une variable d'environnement ou passer par OAuth. Demandez son accord avant de lancer la commande : une installation modifie sa machine.
@@ -36,7 +37,7 @@ Les commandes ont été vérifiées à la date indiquée en tête de chaque page
 
 ## Règles à respecter
 
-- **Une chose à la fois.** N'installez pas une collection entière quand une skill suffit (`--skill <nom>`, `--list` d'abord).
+- **Une chose à la fois.** N'installez pas une collection entière quand une skill suffit : `npx skills add <dépôt> --list` pour voir, puis `npx skills add <dépôt> --skill <nom> -a claude-code` pour une seule skill. Sans `--skill`, l'outil ouvre une sélection interactive.
 - **Lire avant d'installer.** Un plugin ou une skill peut apporter des hooks, des scripts ou un `.mcp.json` qui s'exécutent avec les droits de la personne. Ouvrez le dossier et résumez ce qu'il contient.
 - **Aucun secret dans la conversation.** Une clé ou un jeton se passe par `-e`, `--header`, un fichier `.env` hors Git, ou mieux l'authentification OAuth du service. Ne les affichez pas, ne les écrivez pas dans un fichier versionné.
 - **Lecture seule d'abord.** Pour un MCP qui touche une base ou un compte (Supabase, Cloudflare, GitHub), commencez en lecture seule quand c'est possible.

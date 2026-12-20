@@ -22,7 +22,7 @@ Skill, commande, subagent, hook, MCP, plugin : au début, ces briques se ressemb
 Posez-vous les questions dans cet ordre, la première à laquelle vous répondez oui donne la brique.
 
 1. Mon besoin doit-il se déclencher **tout seul** quand un événement arrive (un fichier est modifié, une session démarre) ? Oui, c'est un **hook** ([03](parcours/03-hooks.md)).
-2. Mon besoin demande-t-il d'**atteindre un outil ou une donnée externe** à mes fichiers (base de données, service web, doc d'une librairie) ? Oui, c'est un **MCP** ([04](parcours/04-mcp.md)).
+2. Mon besoin demande-t-il d'**atteindre un outil ou une donnée externe** à mes fichiers (base de données, service web, doc d'une librairie) ? Regardez d'abord si un outil en ligne de commande déjà installé suffit (par exemple `gh` pour GitHub, voir [cli.md](cli.md)) : Claude Code sait s'en servir sans rien ajouter. Sinon, c'est un **MCP** ([04](parcours/04-mcp.md)).
 3. Mon besoin est-il une **tâche lourde à isoler**, avec ses propres outils, sans encombrer la conversation en cours (relecture, exploration, tests) ? Oui, c'est un **subagent** ([05](parcours/05-subagents.md)).
 4. Mon besoin est-il un **savoir-faire répétable que je veux rejouer** dans la conversation, à la demande ? Oui, c'est un **skill** ([02](parcours/02-commandes-et-skills.md)), invoqué par `/raccourci`.
 5. Je veux **tout ça d'un coup, déjà prêt et maintenu par quelqu'un** ? C'est un **plugin** ([06](parcours/06-plugins.md)).

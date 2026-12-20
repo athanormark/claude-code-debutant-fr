@@ -49,7 +49,7 @@ Rôle, Quand, Installation, Appel, Piège, Licence, Source. Un champ manquant es
 ### addyosmani/agent-skills (en usage)
 - **Rôle** : 26 skills de pratiques d'ingénierie (revue sur cinq axes, tests d'abord, entretien de cadrage, décisions d'architecture écrites en ADR avec `documentation-and-adrs`).
 - **Quand** : pour documenter une décision technique ou cadrer une demande floue.
-- **Installation** : `npx skills add addyosmani/agent-skills --skill documentation-and-adrs` (ou sans `--skill` pour tout prendre, `--list` pour parcourir d'abord)
+- **Installation** : `npx skills add addyosmani/agent-skills --skill documentation-and-adrs -a claude-code` (`--list` pour parcourir d'abord ; sans `--skill`, l'outil ouvre une sélection interactive)
 - **Appel** : `/documentation-and-adrs`, ou « écris l'ADR de cette décision ».
 - **Piège** : tout installer d'un coup charge 26 descriptions dans chaque session. Prenez une skill à la fois.
 - **Licence** : MIT.
@@ -214,7 +214,7 @@ Rôle, Quand, Installation, Appel, Piège, Licence, Source. Un champ manquant es
 ### coreyhaines31/marketingskills (en usage)
 - **Rôle** : une cinquantaine de skills marketing : textes de page (`copywriting`), prix (`pricing`), lancement (`launch`), idées de croissance, recherche client, e-mails de prospection.
 - **Quand** : rédiger une page de vente, fixer un prix, préparer un lancement.
-- **Installation** : `npx skills add coreyhaines31/marketingskills --skill copywriting pricing launch` (`--list` pour voir les autres), ou `/plugin marketplace add coreyhaines31/marketingskills` puis `/plugin install marketing-skills`
+- **Installation** : `npx skills add coreyhaines31/marketingskills --skill copywriting -a claude-code`, puis de même pour `pricing` ou `launch` si besoin (`--list` pour voir les autres), ou `/plugin marketplace add coreyhaines31/marketingskills` puis `/plugin install marketing-skills`
 - **Appel** : « réécris le texte de cette page », `/pricing`, `/launch`.
 - **Piège** : écrites pour le marché américain du logiciel. Adaptez le ton et les obligations (RGPD, mentions légales) au contexte français.
 - **Licence** : MIT.

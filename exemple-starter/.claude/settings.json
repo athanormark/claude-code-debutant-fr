@@ -2,8 +2,7 @@
   "permissions": {
     "allow": [
       "Bash(git status)",
-      "Bash(git diff:*)",
-      "Bash(npm run test:*)"
+      "Bash(git diff:*)"
     ],
     "deny": [
       "Bash(rm -rf:*)"

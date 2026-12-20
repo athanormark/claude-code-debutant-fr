@@ -34,7 +34,7 @@ description: Rédige un message de commit clair à partir des changements en cou
 
 # Message de commit
 
-1. Regarde les changements avec `git diff --staged`.
+1. Regarde les changements indexés avec `git diff --staged`. S'il n'y en a aucun, dis-le et propose d'indexer un fichier avec `git add <fichier>` ; n'invente pas de message.
 2. Résume l'intention en une ligne courte, à l'impératif.
 3. Si besoin, ajoute deux ou trois puces pour le détail.
 4. Propose le message, ne committe pas sans validation.

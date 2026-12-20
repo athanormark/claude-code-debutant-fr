@@ -142,7 +142,7 @@ Rôle, Quand, Installation, Appel, Piège, Licence, Source.
 - **Rôle** : le CLI Supabase : base locale, migrations versionnées, génération de types, déploiement des fonctions.
 - **Quand** : un projet Supabase dont le schéma doit vivre dans Git.
 - **Installation** : `npm install -D supabase` dans le projet, puis `npx supabase <commande>`
-- **Appel** : `npx supabase start`, `npx supabase migration new <nom>`, `npx supabase db push`
+- **Appel** : la première fois, `npx supabase init` puis `npx supabase start` (Docker Desktop, ou un autre moteur compatible, doit être lancé) ; ensuite `npx supabase migration new <nom>`, `npx supabase db push`
 - **Piège** : `db push` applique vos migrations à la base distante. Relisez la migration et testez-la en local d'abord.
 - **Licence** : MIT.
 - **Source** : [github.com/supabase/cli](https://github.com/supabase/cli)

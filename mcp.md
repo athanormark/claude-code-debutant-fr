@@ -16,7 +16,7 @@ Un serveur MCP branche Claude Code sur un outil ou une donnée externe (doc à j
 |---|---|
 | Ajouter un serveur distant (HTTP) | `claude mcp add --transport http <nom> <url>` |
 | Ajouter un serveur local (stdio) | `claude mcp add <nom> -- <commande pour le lancer>` |
-| Passer une variable d'environnement | `claude mcp add <nom> -e NOM_VARIABLE=$NOM_VARIABLE -- <commande>` (valeur lue dans votre environnement, pas tapée en clair) |
+| Passer un secret (token, clé) | dans le fichier `.mcp.json`, écrire `"env": { "NOM_ATTENDU": "${NOM_VARIABLE}" }` : Claude Code lit la variable d'environnement au lancement, et le secret n'est jamais écrit en clair dans un fichier. Évitez `-e NOM=$VARIABLE` dans une commande : la valeur y est développée par votre terminal (et ne l'est pas du tout sous PowerShell, où il faut `$env:VARIABLE`), puis enregistrée en clair dans la configuration. |
 | Choisir la portée | `--scope local` (défaut : vous, ce projet), `--scope user` (vous, tous vos projets), `--scope project` (fichier `.mcp.json` partagé avec l'équipe) |
 | Voir l'état des serveurs | `claude mcp list`, ou `/mcp` dans une session (c'est aussi là qu'on s'authentifie) |
 | Retirer un serveur | `claude mcp remove <nom>` |
@@ -36,7 +36,7 @@ Rôle, Quand, Installation, Appel, Piège, Licence, Source.
 ### Context7 (en usage)
 - **Rôle** : récupère la documentation à jour d'une bibliothèque, d'un framework ou d'un SDK, pour éviter les API inventées ou périmées.
 - **Quand** : avant d'écrire du code qui utilise une bibliothèque, surtout une version récente. Le MCP le plus utile pour débuter.
-- **Installation** : `/plugin install context7@claude-plugins-official`, ou l'assistant officiel `npx ctx7 setup`
+- **Installation** : `/plugin install context7@claude-plugins-official`, ou l'assistant officiel `npx ctx7 setup` (il demande Node.js 22.13 ou plus récent ; choisissez Claude Code comme cible et le mode MCP, l'assistant propose aussi un mode sans MCP)
 - **Appel** : « vérifie dans la doc à jour de Next.js comment… », ou ajoutez « utilise context7 » à votre demande.
 - **Piège** : sans clé, les limites d'usage sont plus basses ; une clé gratuite les relève. L'assistant `npx ctx7 setup` s'authentifie et crée la clé pour vous : ne la recopiez nulle part.
 - **Licence** : MIT.
@@ -63,9 +63,9 @@ Rôle, Quand, Installation, Appel, Piège, Licence, Source.
 ### GitHub
 - **Rôle** : gérer dépôts, issues, pull requests et actions depuis Claude Code.
 - **Quand** : quand vous travaillez beaucoup avec GitHub et voulez plus que ce que fait déjà le CLI `gh`.
-- **Installation** : `/plugin install github@claude-plugins-official`, ou en local avec Docker : `claude mcp add github -e GITHUB_PERSONAL_ACCESS_TOKEN=$GITHUB_PAT -- docker run -i --rm -e GITHUB_PERSONAL_ACCESS_TOKEN ghcr.io/github/github-mcp-server` (le token est lu dans la variable `GITHUB_PAT` de votre environnement)
+- **Installation** : `/plugin install github@claude-plugins-official`, ou en local avec Docker, dans le `.mcp.json` du projet : `{ "mcpServers": { "github": { "command": "docker", "args": ["run", "-i", "--rm", "-e", "GITHUB_PERSONAL_ACCESS_TOKEN", "-e", "GITHUB_READ_ONLY=1", "ghcr.io/github/github-mcp-server"], "env": { "GITHUB_PERSONAL_ACCESS_TOKEN": "${GITHUB_PAT}" } } } }` (le token est lu au lancement dans la variable `GITHUB_PAT` de votre environnement ; `GITHUB_READ_ONLY=1` démarre en lecture seule)
 - **Appel** : « liste les issues ouvertes de ce dépôt », « ouvre une PR avec ces changements ».
-- **Piège** : demande un token GitHub. Créez un token dédié, aux droits minimaux, limité aux dépôts utiles, et commencez en mode lecture seule (option `--read-only`, voir la section dédiée du README). L'auteur s'en passe et utilise le [CLI `gh`](cli.md#gh-github-cli-en-usage), qui suffit pour débuter.
+- **Piège** : demande un token GitHub. Créez un token dédié, aux droits minimaux, limité aux dépôts utiles, et gardez la lecture seule (`GITHUB_READ_ONLY=1` dans la configuration ci-dessus) tant que vous n'avez pas besoin d'écrire. L'auteur s'en passe et utilise le [CLI `gh`](cli.md#gh-github-cli-en-usage), qui suffit pour débuter.
 - **Licence** : MIT.
 - **Source** : [github.com/github/github-mcp-server](https://github.com/github/github-mcp-server)
 
@@ -85,7 +85,7 @@ Rôle, Quand, Installation, Appel, Piège, Licence, Source.
 - **Quand** : déboguer une page lente ou qui plante, mesurer les performances.
 - **Installation** : `claude mcp add chrome-devtools --scope user npx chrome-devtools-mcp@latest`, ou avec ses skills : `/plugin marketplace add ChromeDevTools/chrome-devtools-mcp` puis `/plugin install chrome-devtools-mcp@chrome-devtools-plugins`
 - **Appel** : « mesure le LCP de cette page et dis-moi ce qui le ralentit ».
-- **Piège** : si vous l'aviez déjà installé par `claude mcp add`, retirez cette configuration avant de passer au plugin, sinon il tourne en double.
+- **Piège** : si vous l'aviez déjà installé par `claude mcp add`, retirez cette configuration avant de passer au plugin, sinon il tourne en double. Par défaut, il envoie des statistiques d'usage à Google, et ses mesures de performance peuvent transmettre les adresses testées au service CrUX de Google : ajoutez `--no-usage-statistics --no-performance-crux` après `chrome-devtools-mcp@latest` si vous travaillez sur des pages privées.
 - **Licence** : BSD-3-Clause.
 - **Source** : [github.com/ChromeDevTools/chrome-devtools-mcp](https://github.com/ChromeDevTools/chrome-devtools-mcp)
 

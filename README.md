@@ -58,7 +58,7 @@ L'outillage réellement utilisé par l'auteur, vérifié le 2026-12-19, en trois
 
 ### Lisible par une IA
 
-[`AGENTS.md`](AGENTS.md) explique à un agent de code (Claude Code ou un autre) comment se servir de ce dépôt : où trouver quoi, comment proposer une installation, quelles règles respecter. Ouvrez Claude Code dans ce dossier et demandez-lui, par exemple, « quel MCP me conseilles-tu pour avoir la doc à jour de mes bibliothèques, et installe-le avec moi ».
+[`AGENTS.md`](AGENTS.md) explique à un agent de code (Claude Code ou un autre) comment se servir de ce dépôt : où trouver quoi, comment proposer une installation, quelles règles respecter. Ouvrez Claude Code dans ce dossier pour vous faire conseiller, mais faites les installations dans votre propre projet, pas dans ce guide. Demandez-lui, par exemple, « quel MCP me conseilles-tu pour avoir la doc à jour de mes bibliothèques, et installe-le avec moi ».
 
 ### Les bonnes pratiques
 
